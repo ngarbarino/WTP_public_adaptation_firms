@@ -1,0 +1,856 @@
+\documentclass[12pt]{article}
+
+% --- Encoding and language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Page and spacing setup ---
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage{appendix}
+\usepackage{placeins}
+
+% --- Math and symbols ---
+\usepackage{amsmath, amssymb, bbm}
+\usepackage{eurosym}
+
+% --- Tables and figures ---
+\usepackage{graphicx, booktabs, tabularx, longtable, multirow, threeparttable, float}
+
+% --- Graphics and plots ---
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Colors, notes, and boxes ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorinlistoftodos, size=tiny, color=blue!15]{todonotes}
+
+% --- Citations ---
+\usepackage{natbib}
+\bibliographystyle{apalike}
+\setcitestyle{authoryear,open={(},close={)}}
+
+% --- Hyperlinks ---
+\usepackage[pdftex,
+    unicode,
+    colorlinks=false,
+    pdfborder={0 0 0},
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    pdfstartview=FitV,
+    pdfpagelayout=singlepage
+]{hyperref}
+\hypersetup{
+    pdftitle={Firms' WTP for Public Climate Adaptation},
+    pdfauthor={Nicola Garbarino, Julian Sagebiel, Marie-Theres von Schickfus},
+    pdfsubject={Survey-based Discrete Choice Experiment},
+    pdfkeywords={flood risk, heat stress, adaptation, DCE, WTP}
+}
+
+% --- Typography and layout ---
+\usepackage[none]{hyphenat}
+\usepackage{sectsty}
+\sectionfont{\large}
+\subsectionfont{\normalsize}
+\sloppy
+
+% --- Quotation formatting ---
+\usepackage[autostyle, english = american]{csquotes}
+\MakeOuterQuote{"}
+
+% --- Authorship information ---
+\usepackage{authblk}
+
+% -------------------------------------------------------
+% Custom boxes
+% -------------------------------------------------------
+\definecolor{decisioncolor}{RGB}{255,140,0}
+\tcbuselibrary{breakable}
+
+\newtcolorbox{decisionbox}[1][]{
+  colback=decisioncolor!10,
+  colframe=decisioncolor!70!black,
+  fonttitle=\bfseries,
+  title=Decision required,
+  breakable,
+  #1
+}
+
+\newtcolorbox{notebox}[1][]{
+  colback=blue!8,
+  colframe=blue!50!black,
+  fonttitle=\bfseries,
+  title=Working note,
+  breakable,
+  #1
+}
+
+% --- Title information ---
+\title{Firms' WTP for Public Climate Adaptation:\\
+Flood Risk and Extreme Heat}
+\author{Nicola Garbarino, Julian Sagebiel, Marie-Theres von Schickfus}
+\date{February 2026}
+
+% ================================================================
+\begin{document}
+% ================================================================
+\maketitle
+
+% ================================================================
+\section*{Summary}
+% ================================================================
+
+This project examines how much firms are willing to pay---through higher local
+business taxes---for public investments that reduce climate-related risks.
+We focus on two hazards that are increasingly relevant for German municipalities:
+severe flooding and extreme heat days.
+Understanding these preferences helps assess the potential role of business
+taxation in financing local adaptation investments.
+
+The results will fill a gap in the literature by focusing on firms rather than
+households and by analysing preferences for protection against two distinct
+climate hazards simultaneously.
+
+
+
+
+\paragraph{Approach.}
+The analysis combines three components:
+1)~a survey of firms' perceived flood probabilities, heat-day frequencies, and
+potential damages for both hazards;
+2)~a discrete choice experiment (DCE) where firms evaluate adaptation packages
+that differ in flood-risk reduction, heat-day reduction, and the percentage
+increase in their business-tax bill used to fund them; and
+3)~an econometric model that links these choices to expected damages from both
+hazards and identifies firms' marginal WTP for each type of risk reduction.
+Appendix~\ref{app:approach} provides more details on the approach.
+
+\paragraph{DCE and elicitation of risk perceptions.}
+The DCE consists of five binary yes/no choices over adaptation packages with
+three attributes (flood-risk reduction, heat-day reduction, and the
+percentage increase in the business-tax bill), following the general approach of
+\cite{glatt2019combining} and \cite{osberghaus2023demand}.
+Rejecting a package is equivalent to choosing the status quo (no change in taxes
+or risk), so responses can be interpreted as willingness to pay relative to the
+current situation.
+
+The survey elicits risk perceptions for both flood and heat.
+For each hazard, respondents first indicate which impact types would concern them
+conditional on the hazard occurring (multi-select filter); probability and
+magnitude questions follow only for selected types.
+This design reduces cognitive burden and enables identification of which damage
+categories most strongly drive WTP.
+Unselected types are assigned zero conditional damage probability in the
+construction of expected damages (see Appendix~\ref{app:approach} for details).
+A sample questionnaire, including the DCE, is contained in
+Appendix~\ref{app:questionnaire}.
+
+\paragraph{Data.}
+The ifo Management Panel consists of a non-representative sample of approximately
+300 German firms.
+The number of observations can be increased by repeating the DCE task (five
+rounds per respondent in the current design).
+Aggregation to all German firms can be obtained by weighting observations based
+on the ifo Business Panel.
+
+\paragraph{Econometric model.}
+The discrete choice experiment generates data on firms' preferences between
+adaptation packages that vary in tax cost and flood and heat risk reduction.
+Choices are analysed within a random-utility framework.
+The primary estimating equation is a binary logit with the three DCE attributes
+as regressors:
+\begin{equation}
+\label{eq:model}
+\Pr(\text{support}_{ij} = 1)
+  = \Lambda\!\left(
+      \gamma_1\,\Delta t_j
+    + \gamma_2\, d^{F}_{j}
+    + \gamma_3\, d^{H}_{j}
+    \right),
+\end{equation}
+where $\Delta t_j$ is the percentage increase in the firm's business-tax bill,
+$d^F_j$ the flood-risk reduction, and $d^H_j$ the heat-risk reduction implemented
+by the package.
+All three regressors are fully exogenous DCE attributes.
+The model is described in detail in Appendix~\ref{app:model}.
+
+As a secondary specification, we estimate a structural model that interacts the
+DCE attributes with firm-level expected damages $e^F_i$ and $e^H_i$ elicited
+in the survey, allowing WTP to be expressed per euro of expected loss reduction
+(Appendix~\ref{app:model}).
+
+\paragraph{Policy-relevant metrics.}
+The study summarises firms' risk exposure and valuation using four indicators:
+the average probability and magnitude of potential damages, cumulative expected
+losses, and the aggregate WTP for reducing those losses
+(see also Appendix~\ref{app:metrics}).
+Comparing flood and heat WTP highlights which climate hazard firms value
+protecting against most and informs municipal prioritisation of adaptation
+investments.
+
+\paragraph{Hypotheses.}
+The coefficients $\gamma_1$, $\gamma_2$, and $\gamma_3$ capture the average
+utility effect of a tax increase, a flood-risk reduction, and a heat-risk
+reduction respectively.
+$\gamma_1$ is expected to be negative; $\gamma_2$ and $\gamma_3$ are expected
+to be positive.
+The primary hypotheses are:
+
+\begin{itemize}
+    \item H1: $\gamma_1 < 0$ --- firms are less likely to support packages with
+    higher tax increases.
+    \item H2: $\gamma_2 > 0$ --- firms are more likely to support packages with
+    greater flood-risk reduction.
+    \item H3: $\gamma_3 > 0$ --- firms are more likely to support packages with
+    greater heat-risk reduction.
+\end{itemize}
+
+The ratios $-\gamma_k/\gamma_1$ give marginal WTP for a one-percentage-point
+reduction in flood and heat risk respectively, expressed as a percentage of the
+firm's business-tax bill.
+A key testable prediction is whether WTP for flood and heat protection differ
+($\gamma_2 \ne \gamma_3$), which would indicate that firms weight the two hazards
+asymmetrically.
+
+
+Appendix~\ref{app:hypotheses} summarises all pre-registered hypotheses.
+
+% ================================================================
+\clearpage
+\appendix
+\section*{APPENDIX}
+% ================================================================
+
+% ----------------------------------------------------------------
+\section{Firms' exposure to climate-related damage}
+\label{app:lit}
+% ----------------------------------------------------------------
+
+\subsection*{Flood damages}
+
+We distinguish two main types of potential flood losses:
+\begin{enumerate}
+    \item Direct damage to business assets (for example, buildings and machinery)
+    and associated revenue losses due to business interruption;
+    \item Infrastructure-related losses, where damage to local infrastructure
+    causes production or supply-chain disruptions (for example, power outages or
+    blocked transport routes).
+\end{enumerate}
+
+Expected flood damage for firm~$i$ can be written as:
+\begin{equation}
+e^F_i = e_{1,i} + e_{2,i}
+      = p^F_i \bigl(r_{1,i}\,l_{1,i} + r_{2,i}\,l_{2,i}\bigr),
+\end{equation}
+where:
+\begin{itemize}
+    \item $p^F_i$: subjective probability of a severe local flood;
+    \item $r_{k,i}$: conditional probability of damage type~$k$ ($k=1$: direct;
+    $k=2$: infrastructure-related), given a flood;
+    \item $l_{k,i}$: expected monetary amount of loss of type~$k$.
+\end{itemize}
+
+\subsection*{Heat damages}
+
+Heat impacts are categorised into three types:
+(i)~reduced labour productivity (heat stress, fatigue, more frequent breaks);
+(ii)~operational disruptions (reduced opening hours, delivery or service delays);
+(iii)~damage to machinery, equipment, or premises (overheating, cooling-system
+failures, material deformation).
+
+Expected heat damage for firm~$i$ is:
+\begin{equation}
+e^H_i = e_{3,i} + e_{4,i} + e_{5,i}
+      = n^H_i \bigl(r_{3,i}\,l_{3,i} + r_{4,i}\,l_{4,i} + r_{5,i}\,l_{5,i}\bigr),
+\end{equation}
+where $n^H_i$ is the expected number of extreme heat days per year (elicited in
+Q7), $r_{k,i}$ is the conditional probability of impact type~$k$ occurring on a
+heat day, and $l_{k,i}$ is the expected loss per heat day conditional on impact
+type~$k$ occurring.
+Expected heat damage $e^H_i$ is therefore expressed in EUR per year.
+Note that $l_{k,i}$ for heat is interpreted as a per-day loss, whereas for flood
+it is a per-event loss --- consistent with how Q6 and Q10 are framed in the
+questionnaire.
+
+
+% ----------------------------------------------------------------
+\clearpage
+\section{Approach}
+\label{app:approach}
+% ----------------------------------------------------------------
+
+\subsection{Discrete Choice Experiment}
+
+The DCE asks respondents to evaluate adaptation packages, each characterised by
+three attributes: the percentage reduction in the risk of severe flooding, the
+percentage reduction in the number of extreme heat days, and the percentage
+increase in the firm's business-tax bill (\textit{Gewerbesteuer}).
+Each respondent evaluates five packages in sequence.
+
+\paragraph{Attribute levels.}
+The levels implemented in the questionnaire are:
+\begin{itemize}
+    \item \textbf{Flood-risk reduction:} 25\%, 50\%, 75\%.
+    \item \textbf{Reduction in extreme-heat risk:} 0\%, 15\%, 30\%, 60\%.
+    \item \textbf{Increase in business-tax bill:} 0.25\%, 1\%, 2\%, 2.5\%, 3\%, 10\%, 20\%.
+\end{itemize}
+
+Attribute order is randomised across respondents but held constant within a
+respondent over all five choice tasks.
+
+\paragraph{Choice format.}
+Each task presents a single package and asks: "Would you support the
+implementation of this package?"\ (yes/no).
+A "no" response is equivalent to choosing the status quo (no change in risk or
+taxes), so WTP is identified relative to the current situation rather than
+between two hypothetical alternatives.
+
+
+
+\subsection{Elicitation of Risk Perceptions}
+\label{sec:risk_perc}
+
+\subsubsection*{Insurance coverage (Q1--Q2)}
+
+We ask whether firms hold natural-hazard insurance and
+which events are covered.
+
+\subsubsection*{Flood risk}
+The survey elicits flood risk in three steps:
+
+\begin{enumerate}
+    \item \textbf{Hazard frequency (Q3).}
+    Respondents categorise the expected frequency of severe flooding at their
+    location into one of three bins:
+    less than once per 100 years, once per 10--100 years, or at least once per
+    10 years.
+
+    \item \textbf{Damage type selection (Q4).}
+    Respondents select all damage types they are concerned about:
+    direct damage to assets, revenue losses from infrastructure disruption,
+    or other (free text).
+    Respondents who select "None" or "Don't know" skip the probability and
+    magnitude questions entirely.
+
+    \item \textbf{Probability and magnitude (Q5--Q6), conditional on Q4.}
+    For each \emph{selected} damage type, respondents:
+    (a)~rate the probability that this damage occurs in a severe flood
+    (continuous slider, 0--100\%); and
+    (b)~rate the magnitude of that damage (qualitative slider from "very low"
+    to "very high", with an optional EUR entry).
+\end{enumerate}
+
+\subsubsection*{Extreme heat}
+
+An analogous three-step structure applies to heat:
+
+\begin{enumerate}
+    \item \textbf{Hazard frequency (Q7).}
+    Respondents categorise the expected number of extreme heat days ($\geq$30\,\textdegree C)
+    per year: fewer than 1, 1--5, 6--15, or more than 15.
+
+    \item \textbf{Impact type selection (Q8).}
+    Respondents select all heat impact types they are concerned about:
+    reduced labour productivity, operational disruptions, machinery or equipment
+    damage, or other.
+
+    \item \textbf{Probability and magnitude (Q9--Q10), conditional on Q8.}
+    For each selected impact type, respondents rate the probability of occurrence
+    and the magnitude of the damage (sliders plus optional EUR entry).
+\end{enumerate}
+
+
+
+\subsubsection*{Imputation of unselected damage types}
+
+The survey decomposes flood and heat risk into specific impact types rather than
+eliciting a single aggregate damage figure.
+Decomposition reduces cognitive burden and helps respondents who lack a ready
+estimate of total exposure to reason from concrete, familiar impacts.
+
+Probability and magnitude questions are asked only for damage types selected by
+the respondent in the filter question, which is framed conditionally on the hazard
+occurring.
+Unselected types are assigned a conditional damage probability of zero
+($r_{k,i} = 0$ for firm~$i$ and damage type~$k$), implying zero expected damage
+of that type ($e_{k,i} = 0$).
+This zero-imputation reflects the substantive content of non-selection: a
+respondent who, imagining a flood, does not select a damage type is treated as
+expecting no damage of that type.
+Total expected flood damage is then $e^F_i = p^F_i \sum_k r_{k,i} l_{k,i}$,
+where $p^F_i$ is firm~$i$'s subjective annual flood probability, $r_{k,i}$ is the
+conditional probability of damage type~$k$ given a flood, and $l_{k,i}$ is the
+expected loss per flood event.
+The analogous expression for heat is $e^H_i = n^H_i \sum_k r_{k,i} l_{k,i}$,
+where $n^H_i$ is the expected number of extreme heat days per year and $l_{k,i}$
+is the expected loss per heat day.
+For flood, $l_{k,i}$ represents losses per flood event; for heat, $l_{k,i}$
+represents losses per extreme heat day, consistent with the conditional framing
+of Q6 and Q10 respectively.
+Both expressions yield expected annual losses in EUR.
+To the extent that non-selection reflects low rather than exactly zero conditional
+probability, this procedure introduces a downward bias in expected damage and
+attenuates WTP estimates toward zero.
+
+This mixed structure yields a complete dataset of damage-type selections,
+probability ratings, and magnitude ratings (the last two available only for
+selected types), plus qualitative hazard frequency data for both flood and heat.
+In the analysis, qualitative frequency responses will be linked to indicative
+return periods or annual expected event counts, and missing quantitative values
+will be imputed using the pre-registered rule.
+
+\clearpage
+
+% ----------------------------------------------------------------
+\section{Econometric Model}
+\label{app:model}
+% ----------------------------------------------------------------
+
+\subsection{Derivation of the econometric model from a profit function}
+\label{app:model_baseline}
+
+\subsection*{Setup}
+
+Consider firm $i$ with pre-tax, pre-damage profit $\pi_{0i}$, expected annual
+flood damage $e^F_i$ (in EUR), expected annual heat damage $e^H_i$ (in EUR), and
+local business tax rate $T_i = n \cdot m_i$, where $n = 0.035$ is the federal base
+rate and $m_i$ is the firm's current (pre-project) local multiplier.
+All of $\pi_{0i}$, $e^F_i$, $e^H_i$, and $T_i$ are firm-specific constants that
+do not vary across DCE packages.
+Status-quo net profit is:
+\begin{equation}
+    \pi_{i*} = (\pi_{0i} - e^F_i - e^H_i)(1 - T_i).
+\end{equation}
+
+
+The status quo corresponds to $d^F = d^H = \Delta t = 0$.
+Under package $j$, flood damage falls to $e^F_i(1 - d^F_j)$, heat damage to
+$e^H_i(1 - d^H_j)$, and the tax rate becomes $T_i(1 + \Delta t_j/100)$, so net
+profit is:
+\begin{equation}
+    \pi_{ij} = \bigl(\pi_{0i}
+               - e^F_i(1 - d^F_j)
+               - e^H_i(1 - d^H_j)\bigr)
+               \bigl(1 - T_i(1 + \Delta t_j/100)\bigr).
+\end{equation}
+
+\subsection*{Profit difference}
+
+Let $R_i \equiv \pi_{0i} - e^F_i - e^H_i$ denote net pre-tax profit at
+status-quo damage levels.
+The profit difference $\Delta\pi_{ij} \equiv \pi_{ij} - \pi_{i*}$ expands to:
+\begin{align}
+\Delta\pi_{ij}
+    &= e^F_i\, d^F_j\,(1 - T_i)
+     + e^H_i\, d^H_j\,(1 - T_i) \notag \\
+    &\quad - \frac{T_i\,\Delta t_j}{100}\, R_i
+     - \frac{T_i\,\Delta t_j}{100}\, e^F_i\, d^F_j
+     - \frac{T_i\,\Delta t_j}{100}\, e^H_i\, d^H_j. \label{eq:deltapi_full}
+\end{align}
+The first two terms are the benefit of risk reduction (after-tax savings from
+lower expected damage). The third is the tax cost, scaled by $R_i$. The last
+two are second-order interactions between the tax increase and the damage
+reduction.
+
+\subsection*{Simplification to the estimating equation}
+
+We make one simplifying assumption: the second-order tax-damage interaction
+terms $(T_i\,\Delta t_j / 100)\, e^F_i\, d^F_j$ and
+$(T_i\,\Delta t_j / 100)\, e^H_i\, d^H_j$
+in \eqref{eq:deltapi_full} are negligible relative to the main benefit and
+cost terms and are dropped. Under this assumption,
+\eqref{eq:deltapi_full} simplifies to:
+\begin{equation}
+\label{eq:deltapi_simple}
+\Delta\pi_{ij}
+    = \beta_1\,\Delta t_j
+    + \beta_2\, e^F_i\, d^F_j
+    + \beta_3\, e^H_i\, d^H_j
+    + \eta_{ij},
+\end{equation}
+where the reduced-form coefficients absorb the firm-specific tax and profit
+terms:
+\[
+\beta_1 \equiv -\frac{T_i\,R_i}{100} = -\frac{T_i(\pi_{0i} - e^F_i - e^H_i)}{100} < 0, \qquad
+\beta_2 \equiv (1 - T_i) > 0, \qquad
+\beta_3 \equiv (1 - T_i) > 0.
+\]
+$\beta_1$ is negative (a higher tax bill reduces net profit) and firm-specific;
+$\beta_2$ and $\beta_3$ are positive (greater risk reduction raises profit)
+and firm-specific.
+Estimating a single $\hat\beta_1$, $\hat\beta_2$, $\hat\beta_3$ recovers their
+respective sample averages.
+Note that $\beta_2 = \beta_3$ in the structural model; departures in the data
+are informative about whether firms weight flood and heat losses differently
+(H5).
+
+\subsection*{Binary logit}
+
+Firm $i$ supports package $j$ if $\Delta\pi_{ij} + \varepsilon_{ij} \ge 0$,
+where $\varepsilon_{ij}$ is i.i.d.\ type~I extreme value. The choice
+probability is:
+\begin{equation}
+P_{ij}
+= \Lambda\!\left(
+    \beta_1\,\Delta t_j
+  + \beta_2\, e^F_i\, d^F_j
+  + \beta_3\, e^H_i\, d^H_j
+  \right),
+\end{equation}
+where $\Lambda(\cdot)$ is the logistic CDF. No intercept appears because the
+status quo ($d^F = d^H = \Delta t = 0$) implies $\Delta\pi = 0$ by
+construction.
+
+\subsection{Estimating Equation}
+
+The profit difference derived in the previous section yields the following
+binary logit specification, which is the primary estimating equation:
+\begin{equation}
+\label{eq:utility_full}
+\Pr(\text{support}_{ij} = 1)
+  = \Lambda\!\left(
+      \beta_1 \Delta t_j
+    + \beta_2\, e^F_{i}\, d^F_j
+    + \beta_3\, e^H_{i}\, d^H_j
+    \right),
+\end{equation}
+where $\Lambda(\cdot)$ is the logistic CDF and:
+\begin{itemize}
+    \item $\Delta t_j$: percentage increase in the firm's business-tax bill;
+    \item $e^F_i = p^F_i \sum_k r^F_{k,i} l^F_{k,i}$: firm $i$'s expected
+    annual flood damage, where $r^F_{k,i}$ is the conditional probability of
+    flood damage type $k$ and $l^F_{k,i}$ is the expected monetary loss of
+    type $k$ per flood event (in EUR); $r^F_{k,i} = 0$ for types not selected
+    in the filter question (see Appendix~\ref{app:approach});
+    \item $d^F_j \in \{0.25, 0.40, 0.60\}$: flood-risk reduction implemented
+    by the package;
+    \item $e^H_i = n^H_i \sum_k r^H_{k,i} l^H_{k,i}$: firm $i$'s expected
+    annual heat damage, where $n^H_i$ is the expected number of extreme heat
+    days per year, $r^H_{k,i}$ is the conditional probability of heat impact
+    type $k$ on a heat day, and $l^H_{k,i}$ is the expected monetary loss of
+    type $k$ per heat day (in EUR); $r^H_{k,i} = 0$ for unselected types;
+    \item $d^H_j \in \{0.15, 0.30, 0.50\}$: heat-risk reduction implemented
+    by the package.
+\end{itemize}
+
+\subsection{WTP Calculation}
+
+The marginal WTP for a one-euro reduction in expected losses of type~$k$ is
+identified from the ratio of coefficients:
+\begin{equation}
+\label{eq:wtp}
+\text{WTP}_k = -\frac{\beta_k}{\beta_1},
+\end{equation}
+where $\beta_1 < 0$ captures the tax cost and $\beta_k > 0$ the utility gain
+from risk reduction, so WTP is positive.
+Since $\beta_1 \equiv -T_i(\pi_{0i} - e^F_i - e^H_i)/100$ is firm-specific,
+the estimated $\hat\beta_1$ recovers the sample average of this quantity.
+The tax cost scales with the firm's net pre-tax profit at status-quo damage
+levels: a more profitable firm loses more from a given percentage increase in
+its tax bill.
+
+WTP is expressed as a percentage of the firm's business-tax bill per euro
+of expected loss reduction.
+For aggregate policy analysis it can be converted to EUR using the mean
+business-tax bill $\overline{\text{TB}}$ across German firms:
+\begin{equation}
+\text{WTP}_k^{\text{EUR}} = \text{WTP}_k \times \frac{\overline{\text{TB}}}{100},
+\end{equation}
+where $\overline{\text{TB}} = \tau \times \bar{m} \times \bar{B}$ is mean
+taxable profit $\bar{B}$ (Gewerbeertrag) multiplied by the federal rate
+$\tau = 0.035$ and mean Hebesatz $\bar{m}$, all from administrative data.
+Firm-level conversion is not feasible as individual taxable profits are not
+observed in the survey.
+
+\subsection{Extended Specification with Damage Subtypes}
+
+The extended specification keeps all damage subtypes separate for both hazards,
+replacing the aggregate $e^F_i$ and $e^H_i$ with subtype-specific terms:
+\begin{equation}
+\label{eq:utility_extended}
+\Pr(\text{support}_{ij} = 1)
+  = \Lambda\!\left(
+      \beta_1 \Delta t_j
+    + \sum_{k \in \mathcal{K}^F} \beta^F_k\, e^F_{k,i}\, d^F_j
+    + \sum_{k \in \mathcal{K}^H} \beta^H_k\, e^H_{k,i}\, d^H_j
+    \right),
+\end{equation}
+where $\mathcal{K}^F$ and $\mathcal{K}^H$ are the sets of flood and heat damage
+subtypes respectively, and $e^F_{k,i} = p^F_i r^F_{k,i} l^F_{k,i}$ and
+$e^H_{k,i} = n^H_i r^H_{k,i} l^H_{k,i}$ are the subtype-level expected damages.
+The structural model implies $\beta^F_k = \beta^H_k$ for all $k$ (equal
+weighting across subtypes and hazards); departures are informative about H5.
+Subtype-level estimates are reported only where sample size is sufficient.
+
+\subsection{Simplified Specification}
+
+As a complement to the structural specification, we estimate a reduced-form
+model that uses only the DCE attributes directly, without interacting them with
+firm-level expected damages:
+\begin{equation}
+\label{eq:utility_simple}
+\Pr(\text{support}_{ij} = 1)
+  = \Lambda\!\left(
+      \gamma_1\,\Delta t_j
+    + \gamma_2\, d^F_j
+    + \gamma_3\, d^H_j
+    \right).
+\end{equation}
+Since $d^F_j$ and $d^H_j$ are fully exogenous DCE attributes, this
+specification is free from any measurement error or endogeneity concerns
+associated with the elicited expected-damage variables $e^F_i$ and $e^H_i$.
+The coefficients $\gamma_2 > 0$ and $\gamma_3 > 0$ capture the average
+utility gain from a one-percentage-point reduction in flood and heat risk
+respectively, averaged across firms.
+The ratio $-\gamma_k/\gamma_1$ gives the marginal WTP for a one-percentage-point
+risk reduction, expressed as a percentage of the firm's business-tax bill.
+
+This specification does not support the structural interpretation of the
+primary model --- in particular, it does not allow testing H2, H3, or H4 as
+stated --- but provides a clean, robust benchmark that relies only on
+experimental variation.
+
+\subsection{Heterogeneity Analysis}
+
+We do not pre-register a fully interacted heterogeneity model, as the sample
+size of $\sim$300 firms limits power for multi-way interactions.
+Instead, we pre-register the following subgroup analyses, estimated by
+re-running the baseline logit on split samples:
+
+\begin{itemize}
+    \item \textbf{Expected damage terciles.}
+    Split firms into low, medium, and high total expected damage
+    ($e^F_i + e^H_i$) to test whether higher-exposure firms have higher WTP,
+    consistent with the structural model.
+
+    \item \textbf{Insurance status.}
+    Insured vs.\ uninsured firms, to test the moral hazard hypothesis (H6).
+
+    \item \textbf{Profitability.}
+    High vs.\ low profitability, using the self-reported revenue bracket from
+    the firm-background section of the questionnaire. Since
+    $\beta_1 \equiv -T_i(\pi_{0i} - e^F_i - e^H_i)/100$, firms with higher net
+    pre-tax profit face a higher tax cost per percentage increase in their tax
+    bill, which should reduce WTP for a given damage reduction.
+
+    \item \textbf{Sector and outdoor exposure.}
+    Manufacturing vs.\ services, and outdoor-operations firms
+    (e.g.\ construction, hospitality, agriculture) vs.\ others.
+    Heat WTP is expected to be higher among firms with greater outdoor exposure.
+\end{itemize}
+
+All subgroup analyses are secondary and descriptive; formal interaction tests
+are reported only where cell sizes are sufficient.
+
+A richer specification that restores the second-order tax-damage interaction
+terms dropped in the baseline --- exploiting administrative data on firm-specific
+tax rates $T_i$ --- is theoretically motivated but not pre-registered, as it
+is unlikely to be precisely identified in a sample of $\sim$300 firms.
+
+% ----------------------------------------------------------------
+\clearpage
+\section{Key Policy Metrics}
+\label{app:metrics}
+% ----------------------------------------------------------------
+
+The study reports the following metrics, organised by theme.
+All monetary values are in EUR per year unless otherwise stated.
+
+\subsection*{Risk Exposure --- Flood}
+
+\begin{enumerate}
+
+    \item \textbf{Hazard frequency distribution.}
+    Share of firms in each flood-frequency category (Q3): less than once per
+    100 years, once per 10--100 years, at least once per 10 years, and
+    do not know.
+
+    \item \textbf{Damage type salience.}
+    Share of firms selecting each flood damage type in Q4 (direct asset damage;
+    infrastructure-related revenue losses; other), conditional on the
+    hypothetical flood occurring.
+    This indicates which damage types are most salient across the sample.
+
+    \item \textbf{Conditional damage probability.}
+    Mean conditional damage probability $\bar{r}_{k}$ for each flood damage
+    type~$k$, estimated from Q5 among firms that selected type~$k$.
+
+    \item \textbf{Conditional loss.}
+    Mean conditional loss $\bar{l}_{k}$ for each flood damage type~$k$,
+    in EUR per flood event, estimated from Q6 among firms that selected
+    type~$k$ and provided a numeric estimate.
+
+    \item \textbf{Expected annual flood damage.}
+    Mean expected annual flood damage across firms:
+    \[
+    \bar{e}^F = \bar{p}^F \sum_k \bar{r}_k \bar{l}_k,
+    \]
+    where $\bar{p}^F$ is the mean annual flood probability (derived from Q3
+    return-period categories using midpoint values) and the sum runs over
+    flood damage types, with $r_{k,i} = 0$ for unselected types.
+
+\end{enumerate}
+
+\subsection*{Risk Exposure --- Extreme Heat}
+
+\begin{enumerate}
+\setcounter{enumi}{5}
+
+    \item \textbf{Heat day frequency distribution.}
+    Share of firms in each heat-day frequency category (Q7): fewer than 1,
+    1--5, 6--15, more than 15 extreme heat days per year, and do not know.
+
+    \item \textbf{Impact type salience.}
+    Share of firms selecting each heat impact type in Q8 (reduced labour
+    productivity; operational disruptions; machinery or equipment damage;
+    other), conditional on the hypothetical heat event occurring.
+
+    \item \textbf{Conditional impact probability and loss per heat day.}
+    Mean conditional impact probability $\bar{r}_{k}$ and mean loss per
+    extreme heat day $\bar{l}_{k}$, in EUR, for each heat impact type~$k$,
+    estimated among firms that selected type~$k$.
+
+    \item \textbf{Expected annual heat damage.}
+    Mean expected annual heat damage across firms:
+    \[
+    \bar{e}^H = \bar{n}^H \sum_k \bar{r}_k \bar{l}_k,
+    \]
+    where $\bar{n}^H$ is the mean expected number of extreme heat days per
+    year (derived from Q7 midpoint values) and $r_{k,i} = 0$ for unselected
+    impact types.
+
+\end{enumerate}
+
+\subsection*{Insurance}
+
+\begin{enumerate}
+\setcounter{enumi}{9}
+
+    \item \textbf{Insurance coverage rates.}
+    Share of firms with natural-hazard insurance (Q1); among insured firms,
+    share reporting coverage for flooding and for extreme heat (Q2).
+
+    \item \textbf{Uninsured expected flood damage.}
+    Mean share of expected flood losses not covered by insurance, derived
+    from the insurance coverage slider in Q6.
+    Used to compute net-of-insurance expected damage for secondary
+    specifications.
+
+\end{enumerate}
+
+\subsection*{Willingness to Pay}
+
+\begin{enumerate}
+\setcounter{enumi}{11}
+
+    \item \textbf{Marginal WTP --- flood.}
+    $\widehat{\text{WTP}}_F = -\hat{\beta}_2 / \hat{\beta}_1$: marginal WTP
+    for a one-euro reduction in expected annual flood losses, expressed as a
+    percentage of the firm's business-tax bill.
+    Converted to EUR as $\widehat{\text{WTP}}_F^{\text{EUR}} =
+    \widehat{\text{WTP}}_F \times \overline{\text{TB}} / 100$,
+    where $\overline{\text{TB}}$ is mean business-tax bill from administrative
+    data.
+
+    \item \textbf{Marginal WTP --- heat.}
+    $\widehat{\text{WTP}}_H = -\hat{\beta}_3 / \hat{\beta}_1$: analogously
+    defined for expected annual heat losses.
+
+    \item \textbf{Aggregate WTP.}
+    Total annual WTP summed across all firms in the sample, and scaled to
+    all German firms using ifo Business Panel weights.
+    Reported separately for flood and heat protection.
+
+    \item \textbf{WTP-to-damage ratio.}
+    $\widehat{\text{WTP}}_k^{\text{EUR}} / \bar{e}^k$ for $k \in \{F, H\}$:
+    ratio of marginal WTP in EUR to mean expected annual damage.
+    A ratio of one is consistent with the neoclassical benchmark (H4);
+    departures indicate non-standard preferences.
+
+    \item \textbf{WTP per euro across damage subtypes.}
+    Subtype-level WTP ratios $-\hat{\beta}_{Fk}/\hat{\beta}_1$ and
+    $-\hat{\beta}_{Hk}/\hat{\beta}_1$ for each damage subtype~$k$,
+    reported where sample size is sufficient (H5).
+    Equality across subtypes is the neoclassical prediction; departures
+    indicate differential salience or non-monetary weighting of loss types.
+
+\end{enumerate}
+
+% ----------------------------------------------------------------
+\clearpage
+\section{Hypotheses}
+\label{app:hypotheses}
+% ----------------------------------------------------------------
+
+The following table summarises the pre-registered hypotheses.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.08\textwidth} p{0.38\textwidth} p{0.38\textwidth}}
+\toprule
+\textbf{Hyp.} & \textbf{Statement} & \textbf{Notes on testability} \\
+\midrule
+
+H1 & $\beta_1 < 0$: firms are less likely to support packages with higher
+    tax increases, ceteris paribus.
+  & Primary hypothesis; identified from variation in $\Delta t_j$ within
+    respondents across five rounds. \\[4pt]
+
+H2 & $\beta_2 > 0$: firms with higher expected flood damage are more likely to
+    support packages with greater flood-risk reduction.
+  & Identified from cross-firm variation in $e^F_i$ interacted with the
+    flood-attribute level $d^F_j$.
+    Power depends on the variance of $e^F_i$, which is reduced by
+    zero-imputation for firms that selected no flood damage type. \\[4pt]
+
+H3 & $\beta_3 > 0$: firms with higher expected heat damage are more likely to
+    support packages with greater heat-risk reduction.
+  & Same identification strategy as H2 but for heat.
+    $e^H_i = n^H_i \sum_k r_{k,i} l_{k,i}$ uses the expected annual day-count
+    $n^H_i$ rather than an event probability, with $l_{k,i}$ interpreted as
+    per-day losses. Both $e^F_i$ and $e^H_i$ are in EUR per year. \\[4pt]
+
+H4 & Rational benchmark: for profit-maximising, risk-neutral firms,
+    $-\beta_k/\beta_1 = 1$ (WTP equals expected annual damage reduction,
+    in EUR per year).
+  & The benchmark requires converting the percentage tax increase into EUR
+    using the firm's tax bill, derived from taxable profit and the Hebesatz.
+    Applicable to both flood ($k=2$) and heat ($k=3$); the EUR-per-year
+    comparability holds because both $e^F_i$ and $e^H_i$ use the respective
+    hazard scales ($p^F_i$ and $n^H_i$) to express annual expected losses. \\[4pt]
+
+H5 & WTP per euro of expected loss reduction is equal across all damage
+    subtypes and hazards (neoclassical benchmark).
+    Formally: $\beta_{F1} = \beta_{F2}$ and $\beta_{H1} = \beta_{H2} = \beta_{H3}$
+    in the extended specification.
+  & Subsumes the original flood-subtype test (previously H7).
+    Departures indicate differential weighting of loss types, consistent with
+    salience, non-monetary concerns, or liquidity constraints.
+    Subtype-level tests reported only where sample size is sufficient, as
+    determined by a pre-specified power calculation. \\[4pt]
+
+H6 & Firms with natural-hazard insurance have lower WTP for flood protection
+    (moral hazard hypothesis).
+  & Testable via an interaction of the insurance dummy with the flood-risk
+    attribute in the utility specification. \\
+
+\bottomrule
+\end{tabular}
+\caption{Summary of pre-registered hypotheses}
+\label{tab:hypotheses}
+\end{table}
+
+
+
+\newpage
+
+\setstretch{1.0}
+\bibliography{Bibs/WTP}
+\end{document}
